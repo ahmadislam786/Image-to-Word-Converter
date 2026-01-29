@@ -54,7 +54,7 @@ if uploaded_file is not None:
     
     # Display uploaded image
     st.subheader("Uploaded Image")
-    st.image(uploaded_file, use_column_width=True)
+    st.image(uploaded_file, use_column_width="auto")
     
     # Process button
     if st.button("🚀 Extract Text & Generate Word Document", use_container_width=True):
