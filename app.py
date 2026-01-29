@@ -71,12 +71,9 @@ if uploaded_file is not None:
                     ocr = OCRProcessor()
                     word_gen = WordDocumentGenerator()
                     
-                    # Process image
+                    # Process image using complete pipeline
                     st.info("🔍 Preprocessing image...")
-                    preprocessed = ocr.preprocess_image(image_path)
-                    
-                    st.info("🔤 Extracting text with OCR...")
-                    ocr_result = ocr.extract_text(image_path)
+                    ocr_result = ocr.process_image(image_path)
                     
                     st.info("📝 Generating Word document...")
                     output_path = os.path.join(tmp_dir, "output.docx")
@@ -91,7 +88,11 @@ if uploaded_file is not None:
                     
                     # Display extracted text
                     st.subheader("📖 Extracted Text")
-                    extracted_text = ocr_result.get('full_text', '')
+                    # Extract text from paragraphs
+                    extracted_text = ' '.join([
+                        para.get('text', '').strip() 
+                        for para in ocr_result.get('paragraphs', [])
+                    ])
                     st.text_area(
                         "Preview:",
                         value=extracted_text,
